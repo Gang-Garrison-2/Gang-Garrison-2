@@ -21,24 +21,24 @@
 
 if(lastDamageSource == DAMAGE_SOURCE_SENTRYTURRET and killedby.sentry)
 {
-    view_xview=killedby.sentry.x-400;
-    view_yview=killedby.sentry.y-300;
+    view_xview=killedby.sentry.x-view_wview[0]/2;
+    view_yview=killedby.sentry.y-view_hview[0]/2;
     hp=killedby.sentry.hp;
     maxHp=killedby.sentry.maxHp;
     killmessage = "You were killed by the autogun of";
 }
 else if(killedby.object != -1)
 {
-    view_xview=killedby.object.x-400;
-    view_yview=killedby.object.y-300;
+    view_xview=killedby.object.x-view_wview[0]/2;
+    view_yview=killedby.object.y-view_hview[0]/2;
     hp=killedby.object.hp;
     maxHp=killedby.object.maxHp;
     killmessage = "You were killed by";
 }
 else
 {
-    view_xview=killedby.lastKnownx-400;
-    view_yview=killedby.lastKnowny-300;
+    view_xview=killedby.lastKnownx-view_wview[0]/2;
+    view_yview=killedby.lastKnowny-view_hview[0]/2;
     hp=0;
     maxHp=0;
     killmessage = "You were killed by the late";
@@ -49,12 +49,12 @@ screen_redraw();
 var tempfile;
 tempfile = temp_directory + "/deathcam.png";
 if !file_exists(tempfile)
-    screen_save_part(tempfile,0,0,800,600);
-DeathCamS=sprite_add(tempfile,1,0,0,400,300);
+    screen_save_part(tempfile,0,0,view_wview[0],view_hview[0]);
+DeathCamS=sprite_add(tempfile,1,0,0,view_wview[0]/2,view_hview[0]/2);
 file_delete(tempfile);
 
 zooming=true;
-playsound(view_xview[0]+400,view_yview[0]+300,DeathCamSnd);
+playsound(view_xview[0]+view_wview[0]/2,view_yview[0]+view_hview[0]/2,DeathCamSnd);
 </argument>
       </arguments>
     </action>
