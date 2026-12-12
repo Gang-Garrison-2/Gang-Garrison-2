@@ -17,6 +17,8 @@ Game Maker
 
 Gang Garrison 2 is built with Game Maker 8.0 Pro, so you will need that for most development tasks. Newer versions of Game Maker will unfortunately not work at this time, since they introduced incompatible changes. The "lite" / free version of Game Maker 8 is also not sufficient.
 
+You don't need Game Maker to build the game from the source in git, though: see [Building](#building).
+
 Git Setup
 ---------
 
@@ -33,6 +35,21 @@ GmkSplitter
 -----------
 
 The source code as committed to git is in the `Source/gg2` directory. It is stored in "split" form. To reassemble the source code into a .gmk file, you'll need MedO's [GmkSplitter](https://github.com/Medo42/Gmk-Splitter), and to run `gmksplit gg2 gg2.gmk`, or `gmksplit gg2 gg2.gmk` to split the .gmk file into the format stored in git. If you have gmksplit.exe in your PATH or your `Source` directory, there are handy `gg2GmkToGit` and `gg2GitToGmk` convenience scripts that will delete the output file if it already exists and do the splitting/reassembling for you.
+
+Building
+--------
+
+`Source/build.bat` (Windows) and `Source/build.sh` (Linux, macOS) build the game into `Source/build` and pack it into `Source/build.zip`, without opening Game Maker. They use [gm8-builder](https://github.com/kylelmoy/gm8-builder) by Kyle Moy, which turns the split source into an executable directly and applies the [gm8x_fix](https://github.com/skyfloogle/gm8x_fix) patches by Floogle.
+
+You need [Java](https://adoptium.net/) to run GmkSplitter, which makes the .gmk that goes into the zip. The other tools are downloaded on the first run:
+
+- [GmkSplitter](https://github.com/Medo42/Gmk-Splitter), saved as `Source/gmksplit.exe` (build.bat) or `Source/gmksplit.jar` (build.sh).
+- gm8-builder itself, saved as `Source/gm8-builder(.exe)`.
+- Game Maker 8's runner. If you have Game Maker 8.0 installed, you can set `GM8_DIR` to its folder to use the runner directly from there. Otherwise, the build script downloads a Gang Garrison 2 build from ganggarrison.com to `Source/gm8-template.exe` and lets gm8-builder extract the runner from that. The GM8_DIR method has the advantage that gm8-builder can check the GML for errors before building.
+
+All downloads are checked against fixed SHA-256 hashes. The comments at the top of the scripts list all settings.
+
+build.bat uses PowerShell for the downloads, which comes with Windows 10 and 11. Without PowerShell, download the tools yourself and put them where the script expects them: `gmksplit.exe` from the [GmkSplitter release](https://github.com/Medo42/Gmk-Splitter/releases), `gm8-builder.exe` from the [gm8-builder release](https://github.com/kylelmoy/gm8-builder/releases), and `Gang Garrison 2.exe` from the [Gang Garrison 2 download](https://www.ganggarrison.com/) renamed to `gm8-template.exe`, all in the `Source` directory. The versions the script expects are listed at its top. The script only downloads what is missing, so it won't need PowerShell then.
 
 Readme
 ------
